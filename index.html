@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap TSSR – Préparation sur 3 mois</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #020817;
+      --bg-panel: #050b18;
+      --bg-card: #0b1220;
+      --bg-chip: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-strong: #a855f7;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.4);
+      --radius-xl: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-strong: 0 24px 80px rgba(15, 23, 42, 0.95);
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.8);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #0f172a 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px;
+    }
+
+    .shell {
+      max-width: 1180px;
+      width: 100%;
+      background: radial-gradient(circle at top left, #020617 0, #000 65%);
+      border-radius: 26px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-strong);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      position: relative;
+    }
+
+    .shell::before,
+    .shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(60px);
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .shell::before {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #38bdf8 0, transparent 60%);
+      top: -80px;
+      left: -60px;
+    }
+
+    .shell::after {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #a855f7 0, transparent 70%);
+      bottom: -140px;
+      right: -120px;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.98)
+      );
+      border-right: 1px solid rgba(148, 163, 184, 0.38);
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 20% 0, #38bdf8 0, #0f172a 60%);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .brand-text-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.23em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .brand-text-main {
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .brand-text-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .pill-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .pill--accent {
+      border-color: rgba(56, 189, 248, 0.9);
+      color: #e0f2fe;
+      background: radial-gradient(circle at top left, #0ea5e9, #0b1120);
+    }
+
+    .sidebar-section {
+      padding: 10px 0 0;
+      border-top: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .sidebar-section-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .summary-card {
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.78rem;
+    }
+
+    .summary-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .summary-value {
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    .nav-link span {
+      flex: 1;
+    }
+
+    .nav-link strong {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .nav-link:hover {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent);
+      color: #e5e7eb;
+    }
+
+    .nav-link--active {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.96));
+    }
+
+    .course-list {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      max-height: 190px;
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.7) transparent;
+    }
+
+    .course-list li + li {
+      margin-top: 4px;
+    }
+
+    .course-title {
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .course-meta {
+      font-size: 0.7rem;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(51, 65, 85, 0.9);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* MAIN */
+
+    .main {
+      background: radial-gradient(circle at top right, #020617 0, #020617 45%, #000 100%);
+      padding: 18px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    
+    .top-nav {
+      margin: -4px 0 4px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .top-nav-inner {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.9);
+    }
+
+    .top-nav-link {
+      position: relative;
+      padding: 4px 11px 6px;
+      font-size: 0.76rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      border-radius: 999px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .top-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    .top-nav-link:hover {
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .top-nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .top-nav-link--primary {
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .top-nav-link--primary::after {
+      transform: scaleX(1);
+    }
+
+.hero {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.12), transparent 60%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: 12px;
+    }
+
+    .hero-title {
+      font-size: 1.6rem;
+      margin: 0 0 6px;
+    }
+
+
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+    }
+
+    .chip--accent {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.3), rgba(15, 23, 42, 0.96));
+      border-color: rgba(56, 189, 248, 0.95);
+      color: #e0f2fe;
+    }
+
+    .hero-timeline {
+      align-self: center;
+      justify-self: end;
+      min-width: 220px;
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-timeline-line {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-timeline-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.7), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 2.6s infinite;
+    }
+
+    .hero-timeline-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .month-card {
+      background: var(--bg-panel);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.9);
+      padding: 12px 12px 10px;
+    }
+
+    .month-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .month-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .month-tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .month-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .weeks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .week {
+      border-radius: 11px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 70%),
+        var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 7px 8px 7px;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .week:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(37, 99, 235, 0.42));
+      border-color: rgba(56, 189, 248, 0.95);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.95);
+      transform: translateY(-2px);
+    }
+
+    .week-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .week-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .week-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .week-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    .week-list li + li {
+      margin-top: 2px;
+    }
+
+    .section {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 10px 12px 10px;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+    }
+
+    .section-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .section-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .section-badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .footer-text {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    @media (max-width: 920px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 12px 8px;
+      }
+      .shell {
+        border-radius: 20px;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-timeline {
+        justify-self: flex-start;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+  
+
+
+.scroll-top-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 20% 0, #38bdf8 0, #0f172a 60%);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.9);
+      font-size: 20px;
+      font-weight: 600;
+      color: #e2e8f0;
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      text-decoration: none;
+      z-index: 50;
+    }
+
+.scroll-top-btn:hover {
+      background: radial-gradient(circle at 20% 0, #38bdf8 20%, #1e293b 80%);
+      border-color: rgba(148,163,184,0.8);
+      color: white;
+      transform: translateY(-4px);
+      transition: transform 0.25s ease;
+    }
+
+
+
+</style>
+</head>
+<body>
+  <div class="shell" id="top">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">JP</div>
+        <div>
+          <div class="brand-text-title">Jacques Pham</div>
+          <div class="brand-text-main">Roadmap OpenClassrooms</div>
+          <div class="brand-text-sub">Réseau • Support • Active Directory • Virtualisation • Linux</div>
+        </div>
+        <div class="pill-stack">
+          <div class="pill pill--accent">Objectif : prêt pour février 2026</div>
+          
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Repères</div>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">Durée</div>
+            <div class="summary-value">3 mois</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Semaines</div>
+            <div class="summary-value">12</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Volume</div>
+            <div class="summary-value">100 h</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Rythme cible</div>
+            <div class="summary-value">6–8 h / sem.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Navigation</div>
+        <div class="nav-list">
+          <a class="nav-link nav-link--active" href="#top">
+            <div class="nav-dot"></div>
+            <span><strong>Vue globale</strong> (objectif & structure)</span>
+          </a>
+          <a class="nav-link" href="#mois1">
+            <div class="nav-dot"></div>
+            <span><strong>Mois 1</strong> – Réseau & métier</span>
+          </a>
+          <a class="nav-link" href="#mois2">
+            <div class="nav-dot"></div>
+            <span><strong>Mois 2</strong> – GLPI, AD, PowerShell</span>
+          </a>
+          <a class="nav-link" href="#mois3">
+            <div class="nav-dot"></div>
+            <span><strong>Mois 3</strong> – Proxmox & Linux</span>
+          </a>
+          <a class="nav-link" href="#cours">
+            <div class="nav-dot"></div>
+            <span><strong>Liste des cours</strong> + bonus</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Cours (ordre pédagogique)</div>
+        <ul class="course-list">
+          <li>
+            <div class="course-title">Concevez votre réseau TCP/IP</div>
+            <div class="course-meta">10h • facile</div>
+          </li>
+          <li>
+            <div class="course-title">Simulez le schéma de votre réseau avec Cisco Packet Tracer</div>
+            <div class="course-meta">12h • moyen</div>
+          </li>
+          <li>
+            <div class="course-title">Maîtrisez vos applications et réseaux TCP/IP</div>
+            <div class="course-meta">15h • difficile</div>
+          </li>
+          <li>
+            <div class="course-title">Découvrez le métier de Technicien informatique</div>
+            <div class="course-meta">4h • facile</div>
+          </li>
+          <li>
+            <div class="course-title">Découvrez la gestion de tickets avec Zendesk</div>
+            <div class="course-meta">4h • facile</div>
+          </li>
+          <li>
+            <div class="course-title">Gérez vos incidents avec le référentiel ITIL sur GLPI</div>
+            <div class="course-meta">6h • facile</div>
+          </li>
+          <li>
+            <div class="course-title">Gérez votre parc informatique avec GLPI</div>
+            <div class="course-meta">6h • facile</div>
+          </li>
+          <li>
+            <div class="course-title">Centralisez et sécurisez votre annuaire Active Directory</div>
+            <div class="course-meta">8h • moyen</div>
+          </li>
+          <li>
+            <div class="course-title">Planifiez vos tâches avec des scripts PowerShell</div>
+            <div class="course-meta">6h • moyen</div>
+          </li>
+          <li>
+            <div class="course-title">Optimisez vos virtualisations avec Proxmox VE</div>
+            <div class="course-meta">4h • moyen</div>
+          </li>
+          <li>
+            <div class="course-title">Initiez-vous à Linux</div>
+            <div class="course-meta">8h • facile</div>
+          </li>
+          <li>
+            <div class="course-title">Administrez un système Linux</div>
+            <div class="course-meta">10h • moyen</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        Plan de travail personnel structuré autour de ressources OpenClassrooms gratuites.
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <nav class="top-nav">
+        <div class="top-nav-inner">
+          <a href="#top" class="top-nav-link top-nav-link--primary">Vue globale</a>
+          <a href="#mois1" class="top-nav-link">Mois 1</a>
+          <a href="#mois2" class="top-nav-link">Mois 2</a>
+          <a href="#mois3" class="top-nav-link">Mois 3</a>
+          <a href="#cours" class="top-nav-link">Cours & bonus</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="intro">
+        <div>
+          <h1 class="hero-title">Préparation TSSR sur 3 mois</h1>
+          
+          <p class="hero-subtitle" style="margin-top:12px;">
+            Un parcours progressif basé sur des cours OpenClassrooms gratuits pour consolider le réseau,
+            la gestion de parc, Active Directory, PowerShell, la virtualisation et Linux avant l’entrée en formation.
+          </p>
+          <div class="hero-tags">
+            <div class="chip chip--accent">OpenClassrooms • MacBook Pro M1 (ARM)</div>
+            <div class="chip chip--accent">Profil : reconversion vers TSSR</div>
+            
+          </div>
+        </div>
+        <div class="hero-timeline">
+          <div class="hero-timeline-line"></div>
+          <div class="hero-timeline-label">
+            <div><strong>Mois 1 → Mois 3</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Vue globale de la roadmap</h2>
+        <p class="section-text">
+          Le planning s’étale sur 12 semaines, avec un volume cible de 6 à 8 heures par semaine. Chaque mois
+          a un thème principal :
+        </p>
+        <div class="section-badges">
+          <span class="section-badge">Mois 1 — Réseau & bases du métier (TCP/IP, Packet Tracer, support)</span>
+          <span class="section-badge">Mois 2 — GLPI, ITIL, Active Directory, PowerShell</span>
+          <span class="section-badge">Mois 3 — Virtualisation Proxmox & socle Linux</span>
+        </div>
+      </section>
+
+      <section class="months-grid">
+        <!-- Mois 1 -->
+        <article class="month-card" id="mois1">
+          <div class="month-header">
+            <div class="month-title">Mois 1 — Réseau & bases du métier</div>
+            <div class="month-tag">Semaines 1 à 4</div>
+          </div>
+          <p class="month-desc">
+            Consolider le réseau, revoir TCP/IP, découvrir concrètement le métier et entrer dans la logique
+            de la gestion de tickets.
+          </p>
+          <div class="weeks">
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 1 — Révision TCP/IP & métier</div>
+                <div class="week-meta">6–8 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Relire les notions clés du cours <strong>« Concevez votre réseau TCP/IP »</strong> (10h – facile).</li>
+                <li>Revoir : OSI, IPv4, masque, passerelle, DNS, vocabulaire réseau de base.</li>
+                <li>Suivre <strong>« Découvrez le métier de Technicien informatique »</strong> (4h – facile).</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 2 — Cisco Packet Tracer</div>
+                <div class="week-meta">8–10 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Simulez le schéma de votre réseau avec Cisco Packet Tracer »</strong> (12h – moyen).</li>
+                <li>Créer des topologies simples (2–3 PC, switch, routeur) et tester le ping.</li>
+                <li>Noter les configurations importantes et les erreurs rencontrées.</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 3 — TCP/IP avancé (1/2)</div>
+                <div class="week-meta">7–8 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Commencer <strong>« Maîtrisez vos applications et réseaux TCP/IP »</strong> (15h – difficile).</li>
+                <li>Se concentrer sur : DHCP, DNS, NAT, routage de base.</li>
+                <li>Faire des schémas de flux (client → serveur → Internet).</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 4 — Support & tickets</div>
+                <div class="week-meta">8–10 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Découvrez la gestion de tickets avec Zendesk »</strong> (4h – facile).</li>
+                <li>Suivre <strong>« Gérez vos incidents avec le référentiel ITIL sur GLPI »</strong> (6h – facile).</li>
+                <li>Comprendre : incident vs demande, priorité, SLA, cycle de vie du ticket.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mois 2 -->
+        <article class="month-card" id="mois2">
+          <div class="month-header">
+            <div class="month-title">Mois 2 — GLPI, AD & PowerShell</div>
+            <div class="month-tag">Semaines 5 à 8</div>
+          </div>
+          <p class="month-desc">
+            Approfondir la gestion de parc, structurer la vision ITIL/GLPI, entrer dans Active Directory et
+            découvrir l’automatisation avec PowerShell.
+          </p>
+          <div class="weeks">
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 5 — Parc informatique & GLPI</div>
+                <div class="week-meta">6–8 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Gérez votre parc informatique avec GLPI »</strong> (6h – facile).</li>
+                <li>Relier les notions à ITIL : équipements, incidents, demandes.</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 6 — Active Directory</div>
+                <div class="week-meta">6–8 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Centralisez et sécurisez votre annuaire Active Directory »</strong> (8h – moyen).</li>
+                <li>Se concentrer sur : domaines, OU, utilisateurs, groupes, GPO.</li>
+                <li>Construire un petit glossaire des termes AD (domaine, forêt, DC, etc.).</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 7 — PowerShell</div>
+                <div class="week-meta">6–8 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Planifiez vos tâches avec des scripts PowerShell sur Windows Server »</strong> (6h – moyen).</li>
+                <li>Installer PowerShell sur ton Mac (version multiplateforme) et tester quelques commandes.</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 8 — Synthèse GLPI / AD / PowerShell</div>
+                <div class="week-meta">4–6 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Revoir les points flous vus dans les semaines précédentes.</li>
+                <li>Faire un schéma “de bout en bout” : utilisateur → ticket GLPI → AD → poste.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mois 3 -->
+        <article class="month-card" id="mois3">
+          <div class="month-header">
+            <div class="month-title">Mois 3 — Proxmox & Linux</div>
+            <div class="month-tag">Semaines 9 à 12</div>
+          </div>
+          <p class="month-desc">
+            Comprendre la virtualisation avec Proxmox, puis poser un socle solide en Linux et en ligne de commande,
+            en utilisant le terminal macOS comme terrain d’entraînement.
+          </p>
+          <div class="weeks">
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 9 — Virtualisation</div>
+                <div class="week-meta">4–6 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Optimisez vos virtualisations avec Proxmox VE »</strong> (4h – moyen).</li>
+                <li>Retenir : hyperviseur, VM, snapshot, template, stockage.</li>
+                <li>Regarder des démos même si toute l’install n’est pas faisable sur Mac M1.</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 10 — Bases de Linux</div>
+                <div class="week-meta">6–8 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Initiez-vous à Linux »</strong> (8h – facile).</li>
+                <li>Utiliser le terminal macOS (base UNIX) comme “pseudo Linux”.</li>
+                <li>Apprendre les commandes : <code>ls</code>, <code>cd</code>, <code>pwd</code>, <code>mkdir</code>, <code>rm</code>, etc.</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 11 — Administration Linux</div>
+                <div class="week-meta">7–9 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Suivre <strong>« Administrez un système Linux »</strong> (10h – moyen).</li>
+                <li>Focus : droits (chmod, chown), services, journaux, SSH.</li>
+                <li>Créer des fiches de commandes incontournables.</li>
+              </ul>
+            </div>
+            <div class="week">
+              <div class="week-header">
+                <div class="week-title">Semaine 12 — Bilan & bonus</div>
+                <div class="week-meta">4–6 h</div>
+              </div>
+              <ul class="week-list">
+                <li>Relire toutes les notes prises sur les 3 mois.</li>
+                <li>Écrire une page “bilan” : points forts, points à renforcer en formation TSSR.</li>
+                <li>En option : suivre <strong>« Apprenez les lignes de commande du Terminal (Bash) »</strong> (6h – facile).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="cours">
+        <h2 class="section-title">Cours bonus recommandés</h2>
+        <p class="section-text">
+          </p>
+        <div class="section-badges">
+          <span class="section-badge">Apprenez les lignes de commande du Terminal (Bash) – 6h – facile</span>
+          <span class="section-badge">Mettez en place votre environnement de développement sur macOS – 5h</span>
+          <span class="section-badge">Initiez-vous à la cybersécurité – 8h</span>
+          <span class="section-badge">Comprenez le cloud et les services d’hébergement – 6h</span>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+<a href="#top" class="scroll-top-btn" aria-label="Haut de page">↑</a>
+</body>
+</html>
